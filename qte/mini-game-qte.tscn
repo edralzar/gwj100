@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bl87hyy5yunbe"]
+
+[ext_resource type="Script" uid="uid://ub0s22k3pg6" path="res://qte/mini_game_qte.gd" id="1_gaa87"]
+
+[node name="MiniGameQte" type="Node2D" unique_id=1335853908]
+script = ExtResource("1_gaa87")
+
+[node name="Timer" type="Timer" parent="." unique_id=452738357]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

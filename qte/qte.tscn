@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b7qg53an875jq"]
+
+[ext_resource type="PackedScene" uid="uid://cvmk744476kea" path="res://QTE_scene.tscn" id="1_fcuux"]
+
+[node name="qte" type="Control" unique_id=939704193]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ColorRect" parent="." unique_id=767801581 instance=ExtResource("1_fcuux")]
+layout_mode = 0
+keyValue = null
+keyCode = null
+duration = null
