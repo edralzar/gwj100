@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c4pyaa8wd38j4"]
+
+[ext_resource type="Texture2D" uid="uid://eyu0i6pwxomj" path="res://assets/bg_night.png" id="1_5julw"]
+[ext_resource type="PackedScene" uid="uid://tke8krek8no3" path="res://scenes/guard.tscn" id="2_5julw"]
+[ext_resource type="Texture2D" uid="uid://use5vluokdv0" path="res://assets/buildings.png" id="2_nsfpd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m84j2"]
+size = Vector2(1164, 20)
+
+[node name="DatacenterNight" type="Node2D" unique_id=1840628116]
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=443219733]
+position = Vector2(-131, 0)
+color = Color(0, 0.48479337, 0.42408475, 1)
+range_z_min = 0
+range_z_max = 10
+height = 0.57
+max_distance = 83.0
+
+[node name="Bg" type="Sprite2D" parent="." unique_id=836681781]
+position = Vector2(579.99994, 327.2501)
+scale = Vector2(0.6032406, 0.60324067)
+texture = ExtResource("1_5julw")
+
+[node name="Buildings" type="Sprite2D" parent="." unique_id=367081336]
+position = Vector2(579.99994, 327.2501)
+scale = Vector2(0.6032406, 0.60324067)
+texture = ExtResource("2_nsfpd")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1176958927]
+
+[node name="GroundShape2D" type="CollisionShape2D" parent="Ground" unique_id=231417903]
+position = Vector2(574, 642)
+shape = SubResource("RectangleShape2D_m84j2")
+
+[node name="Guard1" parent="." unique_id=2046298244 node_paths=PackedStringArray("route") instance=ExtResource("2_5julw")]
+position = Vector2(562, 542)
+route = NodePath("../Guard1Route")
+
+[node name="Guard1Route" type="Node2D" parent="." unique_id=1121126428]
+
+[node name="Marker2D" type="Marker2D" parent="Guard1Route" unique_id=522253257]
+position = Vector2(70, 577)
+
+[node name="Marker2D2" type="Marker2D" parent="Guard1Route" unique_id=1252280473]
+position = Vector2(915, 580)
+
+[node name="Marker2D3" type="Marker2D" parent="Guard1Route" unique_id=1301040368]
+position = Vector2(1095, 574)

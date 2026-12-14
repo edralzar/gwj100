@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://tke8krek8no3"]
+
+[ext_resource type="Script" uid="uid://2usaw3vk56ro" path="res://common/guard.gd" id="1_ci2qi"]
+[ext_resource type="Texture2D" uid="uid://b01ufp2ekxnay" path="res://assets/chat_guard.png" id="1_m4fl1"]
+
+[sub_resource type="Gradient" id="Gradient_nsfpd"]
+offsets = PackedFloat32Array(0.74698794, 0.8795181, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.9548444, 0.8816277, 7.70092e-07, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ci2qi"]
+gradient = SubResource("Gradient_nsfpd")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0ri5o"]
+radius = 61.073727
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0ri5o"]
+radius = 34.0
+height = 142.0
+
+[node name="Guard" type="CharacterBody2D" unique_id=137394518]
+script = ExtResource("1_ci2qi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1129135188]
+position = Vector2(6.999998, -1.9073486e-06)
+scale = Vector2(0.7364865, 0.7364865)
+texture = ExtResource("1_m4fl1")
+
+[node name="TorchlightAread2D" type="Area2D" parent="." unique_id=563675704]
+position = Vector2(-3, 38)
+
+[node name="PointLight2D" type="PointLight2D" parent="TorchlightAread2D" unique_id=721981996]
+position = Vector2(-1, 0)
+texture = SubResource("GradientTexture2D_ci2qi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TorchlightAread2D" unique_id=729707602]
+shape = SubResource("CircleShape2D_0ri5o")
+
+[node name="GuardCollisionShape" type="CollisionShape2D" parent="." unique_id=1968469619]
+position = Vector2(26, 1)
+shape = SubResource("CapsuleShape2D_0ri5o")
+
+[node name="LightLeftMarker" type="Marker2D" parent="." unique_id=52413139]
+position = Vector2(-86, 1)
+
+[node name="LightRightMarker" type="Marker2D" parent="." unique_id=192450320]
+position = Vector2(100, -1)
