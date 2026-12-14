@@ -21,6 +21,7 @@ var success = false
 
 var howManyToWin = 5
 var count = 0
+var errors = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -42,9 +43,19 @@ func _on_timer_timeout() -> void:
 	keyNode.keyValue = keyList[currentIndex].keyValue
 	keyNode.end_qte.connect(_on_event)
 	
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var size := get_viewport().get_visible_rect().size
+	keyNode.position = Vector2(
+		rng.randf_range(0, size.x - 150),
+		rng.randf_range(0, size.y - 150)
+	)
+	
 	add_child(keyNode)
 	
 func _on_event(success) -> void:
 	if success:
 		count = count + 1
+	else: 
+		errors = errors + 1
 	return

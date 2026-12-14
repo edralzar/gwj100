@@ -22,7 +22,7 @@ func _ready() -> void:
 	
 	if not success:
 		hide()
-		end_qte.emit()
+		end_qte.emit(success)
 		reset()
 	
 func _animation() -> void:
@@ -35,11 +35,12 @@ func _input(event: InputEvent) -> void:
 		success_label.show()
 		tween.kill()
 		success = true
+		end_qte.emit(success)
 		reset()
-		end_qte.emit()
 		await get_tree().create_timer(0.2).timeout
 		hide()
 		
 func reset() -> void:
 	var material : ShaderMaterial = color_rect.material
-	material.set_shader_parameter("value",1)
+	material.set_shader_parameter("value",1.0)
+	success = false
