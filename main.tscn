@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dycf4hnhfye3a"]
+
+[ext_resource type="Texture2D" uid="uid://3sbcoe8yk1jg" path="res://assets/bg_day.png" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://eyu0i6pwxomj" path="res://assets/bg_night.png" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://use5vluokdv0" path="res://assets/buildings.png" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://b6lsyyam7hs48" path="res://assets/icon_energy_blue.png" id="4_kek77"]
+[ext_resource type="Texture2D" uid="uid://dqx4p7da0p0co" path="res://assets/icon_energy_green.png" id="5_4c57u"]
+[ext_resource type="Texture2D" uid="uid://cau3a1jmn3m2q" path="res://assets/icon_energy_pink.png" id="6_efxa6"]
+[ext_resource type="Texture2D" uid="uid://evpg3b6ssr1n" path="res://assets/icon_cloud_blue.png" id="7_dg77c"]
+[ext_resource type="Script" uid="uid://blhcmdhu2mkh2" path="res://common/TextureButtonMask.gd" id="7_vivmo"]
+[ext_resource type="Texture2D" uid="uid://cmnhwo2y5fpb2" path="res://assets/icon_water_blue.png" id="7_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://sqwdft6x6lcf" path="res://assets/icon_water_green.png" id="8_w48qg"]
+[ext_resource type="Texture2D" uid="uid://b28qvtfs4f1bv" path="res://assets/icon_cloud_green.png" id="8_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://bl7ru33xya08b" path="res://assets/icon_water_pink.png" id="9_vivmo"]
+[ext_resource type="Texture2D" uid="uid://uvg3ccu7dyh8" path="res://assets/icon_cloud_pink.png" id="9_w48qg"]
+[ext_resource type="Texture2D" uid="uid://1nr0a1w7rd2w" path="res://assets/char_protester.png" id="13_w48qg"]
+[ext_resource type="Texture2D" uid="uid://b01ufp2ekxnay" path="res://assets/chat_guard.png" id="14_vivmo"]
+
+[node name="Main" type="Node2D" unique_id=883219886]
+
+[node name="BgDay" type="Sprite2D" parent="." unique_id=1319579132]
+position = Vector2(960, 540)
+texture = ExtResource("1_h2yge")
+
+[node name="BgNight" type="Sprite2D" parent="." unique_id=1766248696]
+position = Vector2(960, 540)
+texture = ExtResource("1_ig7tw")
+
+[node name="Buildings" type="Sprite2D" parent="." unique_id=1229994240]
+position = Vector2(960, 540)
+texture = ExtResource("3_1bvp3")
+
+[node name="EnergyButton" type="TextureButton" parent="." unique_id=1391538874]
+offset_left = 232.0
+offset_top = 594.0
+offset_right = 326.0
+offset_bottom = 688.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_kek77")
+texture_pressed = ExtResource("5_4c57u")
+texture_hover = ExtResource("6_efxa6")
+texture_focused = ExtResource("6_efxa6")
+script = ExtResource("7_vivmo")
+
+[node name="WaterButton" type="TextureButton" parent="." unique_id=588192931]
+offset_left = 1464.0
+offset_top = 859.0
+offset_right = 1558.0
+offset_bottom = 953.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_ycdy4")
+texture_pressed = ExtResource("8_w48qg")
+texture_hover = ExtResource("9_vivmo")
+texture_focused = ExtResource("9_vivmo")
+script = ExtResource("7_vivmo")
+
+[node name="NetworkButton" type="TextureButton" parent="." unique_id=611702639]
+offset_left = 1686.0
+offset_top = 812.0
+offset_right = 1810.0
+offset_bottom = 936.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_dg77c")
+texture_pressed = ExtResource("8_ycdy4")
+texture_hover = ExtResource("9_w48qg")
+texture_focused = ExtResource("9_w48qg")
+script = ExtResource("7_vivmo")
+
+[node name="CharProtester" type="Sprite2D" parent="." unique_id=1540292400]
+position = Vector2(691, 932)
+texture = ExtResource("13_w48qg")
+
+[node name="ChatGuard" type="Sprite2D" parent="." unique_id=573324941]
+position = Vector2(866, 928)
+texture = ExtResource("14_vivmo")
