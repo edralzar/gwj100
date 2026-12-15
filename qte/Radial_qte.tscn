@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://it7fkjxb6lqk"]
+
+[ext_resource type="Texture2D" uid="uid://cnw56ygge4db4" path="res://assets/qte/spinning_circle.png" id="1_ovlv4"]
+[ext_resource type="Script" uid="uid://nfwkq2f6s2by" path="res://qte/radial_qte.gd" id="1_tk72u"]
+[ext_resource type="Texture2D" uid="uid://dy4gro6wap8wm" path="res://assets/qte/green_cursor.png" id="2_tk72u"]
+
+[node name="RadialQte" type="Node2D" unique_id=2089062605]
+rotation = -0.0013786046
+script = ExtResource("1_tk72u")
+
+[node name="successLabel" type="Label" parent="." unique_id=563966140]
+visible = false
+offset_left = 776.0
+offset_top = 442.0
+offset_right = 1071.0
+offset_bottom = 538.0
+theme_override_font_sizes/font_size = 70
+text = "SUCCESS"
+
+[node name="baseCircleWithCursor" type="Sprite2D" parent="." unique_id=1470419786]
+position = Vector2(894.2671, 532.2334)
+rotation = 0.009068826
+texture = ExtResource("1_ovlv4")
+
+[node name="greenSegment" type="Sprite2D" parent="." unique_id=1996911982]
+position = Vector2(636.24805, 545.8776)
+texture = ExtResource("2_tk72u")
