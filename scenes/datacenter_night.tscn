@@ -39,17 +39,29 @@ route = NodePath("../Guard1Route")
 
 [node name="Guard1Route" type="Node2D" parent="." unique_id=1121126428]
 
-[node name="Marker2D" type="Marker2D" parent="Guard1Route" unique_id=522253257]
-position = Vector2(508, 497)
+[node name="G1R1" type="Marker2D" parent="Guard1Route" unique_id=837941592]
+position = Vector2(167, 614)
 
-[node name="Marker2D4" type="Marker2D" parent="Guard1Route" unique_id=837941592]
-position = Vector2(166, 382)
+[node name="G1T1" type="Marker2D" parent="Guard1Route/G1R1" unique_id=1854496579]
+position = Vector2(4, -227)
 
-[node name="Marker2D2" type="Marker2D" parent="Guard1Route" unique_id=1252280473]
-position = Vector2(923, 470)
+[node name="G1R2" type="Marker2D" parent="Guard1Route" unique_id=1252280473]
+position = Vector2(574, 622)
 
-[node name="Marker2D3" type="Marker2D" parent="Guard1Route" unique_id=1301040368]
-position = Vector2(1102, 492)
+[node name="G1T2" type="Marker2D" parent="Guard1Route/G1R2" unique_id=729493985]
+position = Vector2(-65, -210)
+
+[node name="G1R3" type="Marker2D" parent="Guard1Route" unique_id=1301040368]
+position = Vector2(914, 621)
+
+[node name="G1T3" type="Marker2D" parent="Guard1Route/G1R3" unique_id=229033507]
+position = Vector2(6, -106)
+
+[node name="G1R4" type="Marker2D" parent="Guard1Route" unique_id=1006299017]
+position = Vector2(1055, 615)
+
+[node name="G1T4" type="Marker2D" parent="Guard1Route/G1R4" unique_id=585164869]
+position = Vector2(48, -125)
 
 [node name="Guard2" parent="." unique_id=137394518 node_paths=PackedStringArray("route") instance=ExtResource("2_5julw")]
 position = Vector2(556, 266)
@@ -57,11 +69,14 @@ route = NodePath("../Guard2Route")
 
 [node name="Guard2Route" type="Node2D" parent="." unique_id=502282283]
 
-[node name="Marker2D3" type="Marker2D" parent="Guard2Route" unique_id=2092889848]
-position = Vector2(581, 352)
+[node name="G2R1" type="Marker2D" parent="Guard2Route" unique_id=2092889848]
+position = Vector2(398, 337)
 
-[node name="Marker2D" type="Marker2D" parent="Guard2Route" unique_id=1281946612]
-position = Vector2(868, 374)
+[node name="G2T1" type="Marker2D" parent="Guard2Route/G2R1" unique_id=534293531]
+position = Vector2(-208, 34)
 
-[node name="Marker2D2" type="Marker2D" parent="Guard2Route" unique_id=689424321]
-position = Vector2(255, 350)
+[node name="G2R2" type="Marker2D" parent="Guard2Route" unique_id=1281946612]
+position = Vector2(766, 336)
+
+[node name="G2T2" type="Marker2D" parent="Guard2Route/G2R2" unique_id=1250296486]
+position = Vector2(118, 87)
