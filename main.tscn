@@ -118,4 +118,5 @@ texture = ExtResource("14_vivmo")
 
 [node name="Pc" parent="." unique_id=1399878915 instance=ExtResource("22_ryguw")]
 
-[connection signal="pressed" from="NetworkButton" to="Pc" method="show_pc"]
+[connection signal="pressed" from="WaterButton" to="Pc" method="water_selected"]
+[connection signal="pressed" from="NetworkButton" to="Pc" method="network_selected"]
