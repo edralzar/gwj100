@@ -8,13 +8,24 @@
 [node name="MiniGameQte" type="Node2D" unique_id=1335853908]
 script = ExtResource("1_gaa87")
 
+[node name="SuccessLabel" type="Label" parent="." unique_id=1786796317]
+visible = false
+offset_left = 735.0
+offset_top = 582.0
+offset_right = 1143.0
+offset_bottom = 632.0
+rotation = -0.611597
+theme_override_font_sizes/font_size = 36
+text = "HACKING SUCCESSFULL"
+
 [node name="Pc" type="Sprite2D" parent="." unique_id=865737526]
+visible = false
 position = Vector2(960, 540)
 texture = ExtResource("2_ulj7x")
 
 [node name="Timer" type="Timer" parent="." unique_id=452738357]
 
-[node name="Label" type="Label" parent="." unique_id=1163641722]
+[node name="PasswordLabel" type="Label" parent="." unique_id=1163641722]
 offset_left = 736.0
 offset_top = 352.0
 offset_right = 1156.0

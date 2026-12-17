@@ -30,7 +30,7 @@ func _animation() -> void:
 	
 	await tween.finished
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_key_pressed(keyCode) and not success_label.visible :
 		success_label.show()
 		tween.kill()
@@ -41,6 +41,6 @@ func _input(event: InputEvent) -> void:
 		hide()
 		
 func reset() -> void:
-	var material : ShaderMaterial = color_rect.material
-	material.set_shader_parameter("value",1.0)
+	var shader_mat : ShaderMaterial = color_rect.material
+	shader_mat.set_shader_parameter("value",1.0)
 	success = false
