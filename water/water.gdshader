@@ -4,13 +4,13 @@ void vertex() {
 	// Called for every vertex the material is visible on.
 }
 
-uniform bool first;
+uniform bool first = true;
 uniform vec4 first_color : source_color = vec4(1.0, 0.0, 0.0, 1.0); //red
-uniform bool second;
+uniform bool second = true;
 uniform vec4 second_color : source_color  = vec4(1.0, 1.0, 0.0, 1.0); //yellow
-uniform bool third;
+uniform bool third = true;
 uniform vec4 third_color : source_color  = vec4(0.0, 1.0, 0.0, 1.0); //green
-uniform bool fourth;
+uniform bool fourth = true;
 uniform vec4 fourth_color : source_color  = vec4(1.0, 0.0, 1.0, 1.0); //pink
 
 

@@ -24,33 +24,33 @@ func update_sink_colors() -> void:
 	$Label_House1.label_settings.font_color = Color.BLUE if house1_water else Color.GRAY
 	$Label_House2.label_settings.font_color = Color.BLUE if house2_water else Color.GRAY
 
-func _on_valve_1_toggled(toggled_on: bool) -> void:
-	var has_water = toggled_on
-	house1_water = !has_water
-	$ValveHandle1.rotation_degrees = 45 if has_water else 0
-	shader.set_shader_parameter("first", !has_water)
+func _on_valve_1_pressed() -> void:
+	var had_water: bool = shader.get_shader_parameter("first")
+	house1_water = !had_water
+	$ValveHandle1.rotation_degrees = 45 if !house1_water else 0
+	shader.set_shader_parameter("first", house1_water)
 	update_sink_colors()
 
 
-func _on_valve_2_toggled(toggled_on: bool) -> void:
-	var has_water = toggled_on
-	dc_water1 = !has_water
-	$ValveHandle2.rotation_degrees = 45 if has_water else 0
-	shader.set_shader_parameter("second", !has_water)
+func _on_valve_2_pressed() -> void:
+	var had_water: bool = shader.get_shader_parameter("second")
+	dc_water1 = !had_water
+	$ValveHandle2.rotation_degrees = 45 if !dc_water1 else 0
+	shader.set_shader_parameter("second", dc_water1)
 	update_sink_colors()
 
 
-func _on_valve_3_toggled(toggled_on: bool) -> void:
-	var has_water = toggled_on
-	house2_water = !has_water
-	$ValveHandle3.rotation_degrees = 45 if has_water else 0
-	shader.set_shader_parameter("third", !has_water)
+func _on_valve_3_pressed() -> void:
+	var had_water: bool = shader.get_shader_parameter("third")
+	house2_water = !had_water
+	$ValveHandle3.rotation_degrees = 45 if !dc_water2 else 0
+	shader.set_shader_parameter("third", dc_water2)
 	update_sink_colors()
 
 
-func _on_valve_4_toggled(toggled_on: bool) -> void:
-	var has_water = toggled_on
-	dc_water2 = !has_water
-	$ValveHandle4.rotation_degrees = 45 if has_water else 0
-	shader.set_shader_parameter("fourth", !has_water)
+func _on_valve_4_pressed() -> void:
+	var had_water: bool = shader.get_shader_parameter("fourth")
+	dc_water2 = !had_water
+	$ValveHandle4.rotation_degrees = 45 if !dc_water2 else 0
+	shader.set_shader_parameter("fourth", dc_water2)
 	update_sink_colors()

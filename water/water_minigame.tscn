@@ -119,7 +119,7 @@ texture = ExtResource("4_di8b8")
 position = Vector2(-285, 126)
 texture = ExtResource("4_di8b8")
 
-[connection signal="toggled" from="Valve1" to="." method="_on_valve_1_toggled"]
-[connection signal="toggled" from="Valve2" to="." method="_on_valve_2_toggled"]
-[connection signal="toggled" from="Valve3" to="." method="_on_valve_3_toggled"]
-[connection signal="toggled" from="Valve4" to="." method="_on_valve_4_toggled"]
+[connection signal="pressed" from="Valve1" to="." method="_on_valve_1_pressed"]
+[connection signal="pressed" from="Valve2" to="." method="_on_valve_2_pressed"]
+[connection signal="pressed" from="Valve3" to="." method="_on_valve_3_pressed"]
+[connection signal="pressed" from="Valve4" to="." method="_on_valve_4_pressed"]
