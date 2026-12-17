@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bl87hyy5yunbe"]
+
+[ext_resource type="Script" uid="uid://ub0s22k3pg6" path="res://qte/mini_game_qte.gd" id="1_gaa87"]
+[ext_resource type="PackedScene" uid="uid://ceaoere0acy7g" path="res://qte/passwordInputs.tscn" id="2_5cri4"]
+[ext_resource type="Texture2D" uid="uid://wjkktnprajxf" path="res://assets/visuals/pc.png" id="2_ulj7x"]
+[ext_resource type="Texture2D" uid="uid://dbqdxn4uypwka" path="res://icon.svg" id="4_5a1b1"]
+
+[node name="MiniGameQte" type="Node2D" unique_id=1335853908]
+script = ExtResource("1_gaa87")
+
+[node name="Pc" type="Sprite2D" parent="." unique_id=865737526]
+position = Vector2(960, 540)
+texture = ExtResource("2_ulj7x")
+
+[node name="Timer" type="Timer" parent="." unique_id=452738357]
+
+[node name="Label" type="Label" parent="." unique_id=1163641722]
+offset_left = 736.0
+offset_top = 352.0
+offset_right = 1156.0
+offset_bottom = 453.0
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 73
+text = "PASSWORD:"
+
+[node name="PasswordInputs5" parent="." unique_id=1115159355 instance=ExtResource("2_5cri4")]
+offset_left = 429.0
+offset_top = 5.0
+offset_right = 429.0
+offset_bottom = 5.0
+
+[node name="PasswordInputs4" parent="." unique_id=1549465993 instance=ExtResource("2_5cri4")]
+offset_left = 342.0
+offset_top = 8.0
+offset_right = 342.0
+offset_bottom = 8.0
+
+[node name="PasswordInputs3" parent="." unique_id=220256812 instance=ExtResource("2_5cri4")]
+offset_left = 248.0
+offset_top = 6.0
+offset_right = 248.0
+offset_bottom = 6.0
+
+[node name="PasswordInputs2" parent="." unique_id=1768098168 instance=ExtResource("2_5cri4")]
+offset_left = 166.0
+offset_top = 7.0
+offset_right = 166.0
+offset_bottom = 7.0
+
+[node name="PasswordInputs" parent="." unique_id=228548355 instance=ExtResource("2_5cri4")]
+offset_left = 77.0
+offset_top = 6.0
+offset_right = 77.0
+offset_bottom = 6.0
+
+[node name="errorLabel" type="Label" parent="." unique_id=1403750534]
+offset_left = 500.0
+offset_top = 628.0
+offset_right = 920.0
+offset_bottom = 729.0
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 73
+text = "ERRORS:"
+
+[node name="errorLabelStrikes" type="Label" parent="." unique_id=109450142]
+offset_left = 830.0
+offset_top = 630.0
+offset_right = 1250.0
+offset_bottom = 731.0
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 73
+
+[node name="hackButton" type="TextureButton" parent="." unique_id=2031059563]
+offset_left = 1291.0
+offset_top = 397.0
+offset_right = 1331.0
+offset_bottom = 437.0
+texture_normal = ExtResource("4_5a1b1")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="hackButton" to="." method="_on_hack_button_pressed"]

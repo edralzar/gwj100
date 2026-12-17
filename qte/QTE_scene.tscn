@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cvmk744476kea"]
+
+[ext_resource type="Shader" uid="uid://d0rs3ys56raye" path="res://qte/QTE.gdshader" id="1_ocb8o"]
+[ext_resource type="Script" uid="uid://dehdhi0y3gnn0" path="res://qte/qte.gd" id="2_wajum"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tfg0t"]
+shader = ExtResource("1_ocb8o")
+shader_parameter/primary_color = Color(1, 1, 1, 1)
+shader_parameter/late_primary_color = Color(1, 0, 0, 1)
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/unfilled_color = Color(0.443, 0.443, 0.443, 1)
+shader_parameter/value = 0.999999977648
+shader_parameter/smooth_ = 0.005
+shader_parameter/width_in = 0.75
+shader_parameter/width_out = 0.95
+shader_parameter/border_width = 0.03
+
+[node name="ColorRect" type="ColorRect" unique_id=767801581]
+material = SubResource("ShaderMaterial_tfg0t")
+offset_right = 150.0
+offset_bottom = 150.0
+script = ExtResource("2_wajum")
+
+[node name="KeyPressLabel" type="Label" parent="." unique_id=124730775]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -62.0
+offset_right = 60.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 40
+theme_override_font_sizes/font_size = 70
+text = "Q"
+horizontal_alignment = 1
+
+[node name="SuccessLabel" type="Label" parent="." unique_id=1800526042]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -95.0
+offset_right = 205.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.17453292
+theme_override_constants/outline_size = 40
+theme_override_font_sizes/font_size = 90
+text = "SUCCESS"

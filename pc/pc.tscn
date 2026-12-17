@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bige0ic7ld30m" path="res://pc/pc.gd" id="2_a2e05"]
 [ext_resource type="PackedScene" uid="uid://da415sf3nws37" path="res://water/water_minigame.tscn" id="2_nbtu8"]
 [ext_resource type="Texture2D" uid="uid://b7n7ak1m0gbni" path="res://assets/visuals/phone_buttton.png" id="4_a2e05"]
-[ext_resource type="Texture2D" uid="uid://br2a05g5r8ilq" path="res://assets/visuals/network.png" id="5_ejvdl"]
+[ext_resource type="PackedScene" uid="uid://bl87hyy5yunbe" path="res://qte/mini-game-qte.tscn" id="5_vgeau"]
 
 [node name="PC" type="Node2D" unique_id=162703143 node_paths=PackedStringArray("mini_games")]
 script = ExtResource("2_a2e05")
@@ -28,9 +28,7 @@ offset_bottom = -365.0
 scale = Vector2(0.54, 0.54)
 texture_normal = ExtResource("4_a2e05")
 
-[node name="NetworkMinigame" type="Node2D" parent="PcSprite2d" unique_id=17186753]
-
-[node name="Sprite2D" type="Sprite2D" parent="PcSprite2d/NetworkMinigame" unique_id=949596260]
-texture = ExtResource("5_ejvdl")
+[node name="NetworkMinigame" parent="PcSprite2d" unique_id=1335853908 instance=ExtResource("5_vgeau")]
+position = Vector2(-885, -627)
 
 [connection signal="pressed" from="PcSprite2d/CloseButton" to="." method="hide_pc"]

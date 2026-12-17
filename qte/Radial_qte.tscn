@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://it7fkjxb6lqk"]
+
+[ext_resource type="Texture2D" uid="uid://cnw56ygge4db4" path="res://assets/qte/spinning_circle.png" id="1_ovlv4"]
+[ext_resource type="Script" uid="uid://nfwkq2f6s2by" path="res://qte/radial_qte.gd" id="1_tk72u"]
+[ext_resource type="Texture2D" uid="uid://dy4gro6wap8wm" path="res://assets/qte/green_cursor.png" id="2_tk72u"]
+
+[node name="RadialQte" type="Node2D" unique_id=2089062605]
+rotation = -0.0013786046
+script = ExtResource("1_tk72u")
+
+[node name="successLabel" type="Label" parent="." unique_id=563966140]
+visible = false
+offset_left = 746.31964
+offset_top = 494.02936
+offset_right = 1041.3196
+offset_bottom = 590.02936
+theme_override_font_sizes/font_size = 70
+text = "SUCCESS"
+
+[node name="explanationLabel" type="Label" parent="." unique_id=1085804364]
+offset_left = 68.871735
+offset_top = 93.09503
+offset_right = 1821.8717
+offset_bottom = 288.09503
+theme_override_font_sizes/font_size = 70
+text = "Press Space to stop the marker at the right moment"
+
+[node name="baseCircleWithCursor" type="Sprite2D" parent="." unique_id=1470419786]
+position = Vector2(894.2671, 532.2334)
+rotation = 0.009068826
+texture = ExtResource("1_ovlv4")
+
+[node name="greenSegment" type="Sprite2D" parent="." unique_id=1996911982]
+position = Vector2(636.24805, 545.8776)
+texture = ExtResource("2_tk72u")
