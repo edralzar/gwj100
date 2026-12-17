@@ -1,0 +1,15 @@
+[gd_resource type="Theme" format=3 uid="uid://j1qg8xixpy32"]
+
+[ext_resource type="FontFile" uid="uid://ci7b3molab5m2" path="res://assets/fonts/Electro Shackle.otf" id="1_vsmad"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_htxhm"]
+bg_color = Color(0.68235296, 0.8862745, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[resource]
+default_font = ExtResource("1_vsmad")
+default_font_size = 36
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_htxhm")
