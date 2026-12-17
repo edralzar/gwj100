@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://bobvhqpsvafu3" path="res://assets/visuals/sun.png" id="16_yaehf"]
 [ext_resource type="Texture2D" uid="uid://dcpptrogbe7pl" path="res://assets/visuals/moon.png" id="17_074og"]
 [ext_resource type="PackedScene" uid="uid://dekkepjyh2ois" path="res://phone/phone.tscn" id="21_ryguw"]
+[ext_resource type="PackedScene" uid="uid://co6x1ur4te6kw" path="res://pc/pc.tscn" id="22_ryguw"]
 
 [node name="Main" type="Node2D" unique_id=883219886]
 
@@ -114,3 +115,7 @@ position = Vector2(866, 928)
 texture = ExtResource("14_vivmo")
 
 [node name="Phone" parent="." unique_id=1343148383 instance=ExtResource("21_ryguw")]
+
+[node name="Pc" parent="." unique_id=1399878915 instance=ExtResource("22_ryguw")]
+
+[connection signal="pressed" from="NetworkButton" to="Pc" method="show_pc"]

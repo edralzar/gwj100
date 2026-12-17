@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://co6x1ur4te6kw"]
+
+[ext_resource type="Texture2D" uid="uid://wjkktnprajxf" path="res://assets/visuals/pc.png" id="1_on7gh"]
+[ext_resource type="Script" uid="uid://bige0ic7ld30m" path="res://pc/pc.gd" id="2_a2e05"]
+[ext_resource type="PackedScene" uid="uid://da415sf3nws37" path="res://water/water_minigame.tscn" id="2_nbtu8"]
+[ext_resource type="Texture2D" uid="uid://b7n7ak1m0gbni" path="res://assets/visuals/phone_buttton.png" id="4_a2e05"]
+
+[node name="PC" type="Node2D" unique_id=162703143]
+script = ExtResource("2_a2e05")
+
+[node name="PcSprite2d" type="Sprite2D" parent="." unique_id=1399878915]
+position = Vector2(960, 1620)
+texture = ExtResource("1_on7gh")
+
+[node name="WaterMinigame" parent="PcSprite2d" unique_id=579236599 instance=ExtResource("2_nbtu8")]
+position = Vector2(20, -83)
+
+[node name="TextureButton" type="TextureButton" parent="PcSprite2d" unique_id=1943835133]
+offset_left = 491.00003
+offset_top = -440.0
+offset_right = 566.0
+offset_bottom = -365.0
+scale = Vector2(0.54, 0.54)
+texture_normal = ExtResource("4_a2e05")
+
+[connection signal="pressed" from="PcSprite2d/TextureButton" to="." method="hide_pc"]

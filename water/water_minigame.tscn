@@ -35,8 +35,6 @@ font_color = Color(0, 0, 1, 1)
 [node name="WaterMinigame" type="Node2D" unique_id=579236599]
 script = ExtResource("1_di8b8")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2092466062]
-
 [node name="Pipes" type="Sprite2D" parent="." unique_id=1320293504]
 material = SubResource("ShaderMaterial_uq4nh")
 texture = ExtResource("2_qlrfl")
