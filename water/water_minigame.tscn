@@ -10,10 +10,15 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uq4nh"]
 shader = ExtResource("1_uq4nh")
 shader_parameter/first = true
+shader_parameter/first_color = Color(1, 0, 0, 1)
 shader_parameter/second = true
+shader_parameter/second_color = Color(1, 1, 0, 1)
 shader_parameter/third = true
+shader_parameter/third_color = Color(0, 1, 0, 1)
 shader_parameter/fourth = true
-shader_parameter/empty_color = Color(0.6745098, 0.6745098, 0.6745098, 1)
+shader_parameter/fourth_color = Color(1, 0, 1, 1)
+shader_parameter/water_off_color = Color(1, 1, 1, 1)
+shader_parameter/water_on_color = Color(0, 0, 1, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_0ri5o"]
 font_size = 30
