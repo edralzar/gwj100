@@ -43,8 +43,8 @@ func _on_valve_2_pressed() -> void:
 func _on_valve_3_pressed() -> void:
 	var had_water: bool = shader.get_shader_parameter("third")
 	house2_water = !had_water
-	$ValveHandle3.rotation_degrees = 45 if !dc_water2 else 0
-	shader.set_shader_parameter("third", dc_water2)
+	$ValveHandle3.rotation_degrees = 45 if !house2_water else 0
+	shader.set_shader_parameter("third", house2_water)
 	update_sink_colors()
 
 
