@@ -15,10 +15,6 @@ run/main_scene="uid://dycf4hnhfye3a"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
-[autoload]
-
-DayCycle="*uid://bsmbog53puf14"
-
 [display]
 
 window/size/viewport_width=1920

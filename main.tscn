@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://b6lsyyam7hs48" path="res://assets/visuals/icon_energy_blue.png" id="4_kek77"]
 [ext_resource type="Texture2D" uid="uid://dqx4p7da0p0co" path="res://assets/visuals/icon_energy_green.png" id="5_4c57u"]
 [ext_resource type="Texture2D" uid="uid://b4bbixrnpm2fd" path="res://assets/visuals/bg_buildings_day.png" id="5_cegan"]
-[ext_resource type="Script" uid="uid://bcvq1cnysvgok" path="res://day_night/update_pos_day_cycle.gd" id="5_ok6jj"]
 [ext_resource type="Texture2D" uid="uid://b7pxoavio4el6" path="res://assets/visuals/bg_buildings_night.png" id="6_82xsv"]
 [ext_resource type="Texture2D" uid="uid://cau3a1jmn3m2q" path="res://assets/visuals/icon_energy_pink.png" id="6_efxa6"]
 [ext_resource type="Texture2D" uid="uid://evpg3b6ssr1n" path="res://assets/visuals/icon_cloud_blue.png" id="7_dg77c"]
@@ -37,6 +36,8 @@
 [ext_resource type="Texture2D" uid="uid://bub37nuyo5mep" path="res://assets/visuals/icon_message.png" id="27_jq2sk"]
 [ext_resource type="Texture2D" uid="uid://d2yol6tolotke" path="res://assets/visuals/icon_task.png" id="28_4k2k6"]
 [ext_resource type="Texture2D" uid="uid://c3g4ai0j8qf1" path="res://assets/visuals/icon_gear.png" id="28_kq58d"]
+[ext_resource type="Texture2D" uid="uid://ctwweqis111wy" path="res://assets/visuals/icon_sun.png" id="29_b1qrp"]
+[ext_resource type="Script" uid="uid://bsmbog53puf14" path="res://day_night/day_cycle.gd" id="39_come4"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7bxw6"]
 
@@ -49,35 +50,51 @@ corner_radius_bottom_left = 20
 
 [node name="Main" type="Node2D" unique_id=883219886]
 
-[node name="BgDay" type="Sprite2D" parent="." unique_id=1319579132]
+[node name="BgDay" type="Sprite2D" parent="." unique_id=1319579132 node_paths=PackedStringArray("day_cycle")]
 position = Vector2(960, 540)
 texture = ExtResource("1_h2yge")
+script = ExtResource("3_facbu")
+update_alpha = true
+day_cycle = NodePath("../DayCycle")
 
-[node name="BgNight" type="Sprite2D" parent="." unique_id=1766248696]
+[node name="BgNight" type="Sprite2D" parent="." unique_id=1766248696 node_paths=PackedStringArray("day_cycle")]
 position = Vector2(960, 540)
 texture = ExtResource("1_ig7tw")
 script = ExtResource("3_facbu")
+update_alpha = true
+is_night = true
+day_cycle = NodePath("../DayCycle")
 
-[node name="Sun" type="Sprite2D" parent="." unique_id=1023504720]
-position = Vector2(341, 767)
+[node name="Sun" type="Sprite2D" parent="." unique_id=1023504720 node_paths=PackedStringArray("day_cycle")]
+position = Vector2(181, 863)
 texture = ExtResource("16_yaehf")
-script = ExtResource("5_ok6jj")
+script = ExtResource("3_facbu")
+update_position = true
+initial_pos = Vector2(175, 175)
+final_pos = Vector2(175, 850)
+day_cycle = NodePath("../DayCycle")
 
-[node name="Moon" type="Sprite2D" parent="." unique_id=1376286541]
+[node name="Moon" type="Sprite2D" parent="." unique_id=1376286541 node_paths=PackedStringArray("day_cycle")]
 position = Vector2(175, 900)
 texture = ExtResource("17_074og")
-script = ExtResource("5_ok6jj")
-extra = null
-initial_pos = Vector2(175, 900)
-final_pos = Vector2(0, -725)
+script = ExtResource("3_facbu")
+update_position = true
+is_night = true
+initial_pos = Vector2(175, 175)
+final_pos = Vector2(175, 850)
+day_cycle = NodePath("../DayCycle")
 
 [node name="BgBuildingsDay" type="Sprite2D" parent="." unique_id=121535796]
 position = Vector2(960, 540)
 texture = ExtResource("5_cegan")
 
-[node name="BgBuildingsNight" type="Sprite2D" parent="." unique_id=1173175524]
+[node name="BgBuildingsNight" type="Sprite2D" parent="." unique_id=1173175524 node_paths=PackedStringArray("day_cycle")]
 position = Vector2(960, 540)
 texture = ExtResource("6_82xsv")
+script = ExtResource("3_facbu")
+update_alpha = true
+is_night = true
+day_cycle = NodePath("../DayCycle")
 
 [node name="Buildings" type="Sprite2D" parent="." unique_id=1229994240]
 position = Vector2(960, 540)
@@ -228,10 +245,14 @@ stretch_mode = 2
 layout_mode = 2
 theme_override_constants/margin_top = 20
 
-[node name="Panel2" type="PanelContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer" unique_id=687780241]
+[node name="HBoxContainer" type="HBoxContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer" unique_id=283834757]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/Panel2" unique_id=686169272]
+[node name="Panel2" type="PanelContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer" unique_id=687780241]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer/Panel2" unique_id=686169272 node_paths=PackedStringArray("day_cycle")]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.42745098, 0.5019608, 0.98039216, 1)
@@ -240,6 +261,19 @@ theme_override_font_sizes/font_size = 64
 text = "12:45"
 autowrap_trim_flags = 0
 script = ExtResource("25_4k2k6")
+day_cycle = NodePath("../../../../../../../../../../../DayCycle")
+
+[node name="MarginContainer" type="MarginContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1951562674]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="TextureButton" type="TextureButton" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer" unique_id=503166300]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("29_b1qrp")
 
 [node name="GridContainer" type="GridContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer" unique_id=1131259569]
 layout_mode = 2
@@ -378,3 +412,8 @@ texture = ExtResource("23_0odxb")
 [node name="PhoneHandFront" type="Sprite2D" parent="Phone" unique_id=2101713300]
 position = Vector2(1707, 891)
 texture = ExtResource("22_d13ii")
+
+[node name="DayCycle" type="Node2D" parent="." unique_id=1721951777]
+script = ExtResource("39_come4")
+
+[connection signal="pressed" from="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer/TextureButton" to="DayCycle" method="toggle_day_night"]
