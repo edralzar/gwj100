@@ -313,8 +313,47 @@ mouse_default_cursor_shape = 2
 texture_normal = ExtResource("17_e230f")
 
 [node name="PhoneHandFront" type="Sprite2D" parent="." unique_id=1189778816]
-position = Vector2(1707, 891)
+position = Vector2(1615.0001, 1027)
+rotation = -0.2617994
 texture = ExtResource("18_4goy6")
 
+[node name="LeftHand" type="Sprite2D" parent="." unique_id=477677338]
+visible = false
+position = Vector2(582.99994, 1565)
+rotation = -0.2617994
+texture = ExtResource("2_viqwh")
+flip_h = true
+
+[node name="TextPos" type="Marker2D" parent="." unique_id=1612771822]
+position = Vector2(1707, 895)
+
+[node name="TodoPos" type="Marker2D" parent="." unique_id=927593338]
+position = Vector2(1705, 895)
+
+[node name="ImagePos" type="Marker2D" parent="." unique_id=565690233]
+position = Vector2(1695, 1010)
+
+[node name="SettingsPos" type="Marker2D" parent="." unique_id=246385798]
+position = Vector2(1582, 1096)
+
+[node name="RestPos" type="Marker2D" parent="." unique_id=401430444]
+position = Vector2(1623, 1026)
+
+[node name="LeftRestPos" type="Marker2D" parent="." unique_id=769685557]
+position = Vector2(580, 1567)
+
+[node name="LeftDayNightPos" type="Marker2D" parent="." unique_id=429534453]
+position = Vector2(1281, 863)
+
 [connection signal="pressed" from="PhoneBG" to="." method="toggle_phone"]
+[connection signal="mouse_entered" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer/TextureButton" to="." method="_on_day_night_button_mouse_entered"]
+[connection signal="mouse_exited" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer/TextureButton" to="." method="_on_left_hand_rest"]
 [connection signal="pressed" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer/TextureButton" to="." method="toggle_day"]
+[connection signal="mouse_entered" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton" to="." method="_on_text_button_mouse_entered"]
+[connection signal="mouse_exited" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton" to="." method="_on_button_mouse_exited"]
+[connection signal="mouse_entered" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton3" to="." method="_on_todo_button_mouse_entered"]
+[connection signal="mouse_exited" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton3" to="." method="_on_button_mouse_exited"]
+[connection signal="mouse_entered" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton4" to="." method="_on_image_button_mouse_entered"]
+[connection signal="mouse_exited" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton4" to="." method="_on_button_mouse_exited"]
+[connection signal="mouse_entered" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton2" to="." method="_on_settings_button_mouse_entered"]
+[connection signal="mouse_exited" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton2" to="." method="_on_button_mouse_exited"]
