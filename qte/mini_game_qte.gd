@@ -87,3 +87,7 @@ func _check_end_game_condition() :
 		timer.stop()
 		hide()
 	return
+
+
+func _on_hack_button_pressed() -> void:
+	timer.start()
