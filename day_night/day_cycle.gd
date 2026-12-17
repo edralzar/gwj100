@@ -1,5 +1,4 @@
 extends Node
-class_name DayCycle
 
 var is_day := true
 

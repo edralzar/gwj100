@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://c7bimhmo5402t"]
+
+[ext_resource type="Texture2D" uid="uid://cto2y72r3q7ky" path="res://assets/visuals/green_purple_9p.png" id="1_677p4"]
+
+[resource]
+texture = ExtResource("1_677p4")
+texture_margin_left = 65.5
+texture_margin_top = 67.5
+texture_margin_right = 75.5
+texture_margin_bottom = 77.0

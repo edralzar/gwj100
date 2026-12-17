@@ -20,61 +20,32 @@
 [ext_resource type="Texture2D" uid="uid://b01ufp2ekxnay" path="res://assets/visuals/chat_guard.png" id="14_vivmo"]
 [ext_resource type="Texture2D" uid="uid://bobvhqpsvafu3" path="res://assets/visuals/sun.png" id="16_yaehf"]
 [ext_resource type="Texture2D" uid="uid://dcpptrogbe7pl" path="res://assets/visuals/moon.png" id="17_074og"]
-[ext_resource type="Texture2D" uid="uid://cto2y72r3q7ky" path="res://assets/visuals/green_purple_9p.png" id="20_82xsv"]
-[ext_resource type="Texture2D" uid="uid://bicsy6eaxnwjd" path="res://assets/visuals/phone_hand_back.png" id="20_ryguw"]
-[ext_resource type="Texture2D" uid="uid://xcblg4oestmb" path="res://assets/visuals/phone_camera.png" id="22_1u8w0"]
-[ext_resource type="Texture2D" uid="uid://8vssfnf3eac2" path="res://assets/visuals/phone_hand_front.png" id="22_d13ii"]
-[ext_resource type="Texture2D" uid="uid://b7n7ak1m0gbni" path="res://assets/visuals/phone_buttton.png" id="23_0odxb"]
-[ext_resource type="Texture2D" uid="uid://dpcuh1haxinio" path="res://assets/visuals/green_9p.png" id="23_lswn8"]
-[ext_resource type="Texture2D" uid="uid://cdf4cs6hnf8ri" path="res://assets/visuals/white_heart.png" id="24_jq2sk"]
-[ext_resource type="Texture2D" uid="uid://dwatetnwus0s2" path="res://assets/visuals/square_bt_blue.png" id="24_qsp4k"]
-[ext_resource type="FontFile" uid="uid://clhiaqigv3pt6" path="res://assets/fonts/KodeMono-Bold.ttf" id="25_0rl1p"]
-[ext_resource type="Script" uid="uid://cg12jy7nwj8ky" path="res://day_night/update_time.gd" id="25_4k2k6"]
-[ext_resource type="Texture2D" uid="uid://i36t11cmugtl" path="res://assets/visuals/square_bt_green.png" id="25_kq58d"]
-[ext_resource type="Texture2D" uid="uid://cqxwo5srtp3lg" path="res://assets/visuals/square_bt_pink.png" id="26_seu75"]
-[ext_resource type="Texture2D" uid="uid://dwgb2sxldocbt" path="res://assets/visuals/icon_feed.png" id="27_htxhm"]
-[ext_resource type="Texture2D" uid="uid://bub37nuyo5mep" path="res://assets/visuals/icon_message.png" id="27_jq2sk"]
-[ext_resource type="Texture2D" uid="uid://d2yol6tolotke" path="res://assets/visuals/icon_task.png" id="28_4k2k6"]
-[ext_resource type="Texture2D" uid="uid://c3g4ai0j8qf1" path="res://assets/visuals/icon_gear.png" id="28_kq58d"]
-[ext_resource type="Texture2D" uid="uid://ctwweqis111wy" path="res://assets/visuals/icon_sun.png" id="29_b1qrp"]
-[ext_resource type="Script" uid="uid://bsmbog53puf14" path="res://day_night/day_cycle.gd" id="39_come4"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7bxw6"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jq2sk"]
-bg_color = Color(0.8, 0.25882354, 0.36862746, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[ext_resource type="PackedScene" uid="uid://dekkepjyh2ois" path="res://phone/phone.tscn" id="21_ryguw"]
 
 [node name="Main" type="Node2D" unique_id=883219886]
 
-[node name="BgDay" type="Sprite2D" parent="." unique_id=1319579132 node_paths=PackedStringArray("day_cycle")]
+[node name="BgDay" type="Sprite2D" parent="." unique_id=1319579132]
 position = Vector2(960, 540)
 texture = ExtResource("1_h2yge")
 script = ExtResource("3_facbu")
 update_alpha = true
-day_cycle = NodePath("../DayCycle")
 
-[node name="BgNight" type="Sprite2D" parent="." unique_id=1766248696 node_paths=PackedStringArray("day_cycle")]
+[node name="BgNight" type="Sprite2D" parent="." unique_id=1766248696]
 position = Vector2(960, 540)
 texture = ExtResource("1_ig7tw")
 script = ExtResource("3_facbu")
 update_alpha = true
 is_night = true
-day_cycle = NodePath("../DayCycle")
 
-[node name="Sun" type="Sprite2D" parent="." unique_id=1023504720 node_paths=PackedStringArray("day_cycle")]
+[node name="Sun" type="Sprite2D" parent="." unique_id=1023504720]
 position = Vector2(181, 863)
 texture = ExtResource("16_yaehf")
 script = ExtResource("3_facbu")
 update_position = true
 initial_pos = Vector2(175, 175)
 final_pos = Vector2(175, 850)
-day_cycle = NodePath("../DayCycle")
 
-[node name="Moon" type="Sprite2D" parent="." unique_id=1376286541 node_paths=PackedStringArray("day_cycle")]
+[node name="Moon" type="Sprite2D" parent="." unique_id=1376286541]
 position = Vector2(175, 900)
 texture = ExtResource("17_074og")
 script = ExtResource("3_facbu")
@@ -82,19 +53,17 @@ update_position = true
 is_night = true
 initial_pos = Vector2(175, 175)
 final_pos = Vector2(175, 850)
-day_cycle = NodePath("../DayCycle")
 
 [node name="BgBuildingsDay" type="Sprite2D" parent="." unique_id=121535796]
 position = Vector2(960, 540)
 texture = ExtResource("5_cegan")
 
-[node name="BgBuildingsNight" type="Sprite2D" parent="." unique_id=1173175524 node_paths=PackedStringArray("day_cycle")]
+[node name="BgBuildingsNight" type="Sprite2D" parent="." unique_id=1173175524]
 position = Vector2(960, 540)
 texture = ExtResource("6_82xsv")
 script = ExtResource("3_facbu")
 update_alpha = true
 is_night = true
-day_cycle = NodePath("../DayCycle")
 
 [node name="Buildings" type="Sprite2D" parent="." unique_id=1229994240]
 position = Vector2(960, 540)
@@ -144,276 +113,4 @@ texture = ExtResource("13_w48qg")
 position = Vector2(866, 928)
 texture = ExtResource("14_vivmo")
 
-[node name="Phone" type="Node2D" parent="." unique_id=294080116]
-
-[node name="PhoneHandBack" type="Sprite2D" parent="Phone" unique_id=207368090]
-position = Vector2(1584, 890)
-texture = ExtResource("20_ryguw")
-
-[node name="PhoneBG" type="NinePatchRect" parent="Phone" unique_id=1250561614]
-offset_left = 1268.0
-offset_top = 107.0
-offset_right = 1779.0
-offset_bottom = 894.0
-pivot_offset = Vector2(137, 9)
-texture = ExtResource("20_82xsv")
-patch_margin_left = 61
-patch_margin_top = 57
-patch_margin_right = 79
-patch_margin_bottom = 76
-
-[node name="MarginContainer3" type="MarginContainer" parent="Phone/PhoneBG" unique_id=1663388391]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 3
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_right = 50
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Phone/PhoneBG/MarginContainer3" unique_id=1116040210]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer" unique_id=2025065631]
-layout_mode = 2
-theme_override_constants/margin_top = 25
-theme_override_constants/margin_bottom = 15
-
-[node name="TextureRect" type="TextureRect" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/MarginContainer" unique_id=280460902]
-layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("22_1u8w0")
-
-[node name="NinePatchRect" type="NinePatchRect" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer" unique_id=808273861]
-layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("23_lswn8")
-patch_margin_left = 19
-patch_margin_top = 19
-patch_margin_right = 16
-patch_margin_bottom = 19
-
-[node name="Home" type="MarginContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect" unique_id=858557914]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 25
-theme_override_constants/margin_bottom = 20
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home" unique_id=977486530]
-layout_mode = 2
-
-[node name="Panel" type="PanelContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer" unique_id=949034791]
-layout_mode = 2
-
-[node name="Panel2" type="Panel" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/Panel" unique_id=234001516]
-custom_minimum_size = Vector2(419, 0)
-clip_contents = true
-layout_mode = 2
-size_flags_horizontal = 0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_7bxw6")
-
-[node name="Panel" type="Panel" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/Panel/Panel2" unique_id=784095847]
-layout_mode = 0
-offset_right = 419.0
-offset_bottom = 68.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_jq2sk")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/Panel" unique_id=32486640]
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="Label" type="Label" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/Panel/HBoxContainer" unique_id=779817076]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 64
-text = "AI"
-
-[node name="TextureRect" type="TextureRect" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/Panel/HBoxContainer" unique_id=2016537091]
-layout_mode = 2
-texture = ExtResource("24_jq2sk")
-stretch_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer" unique_id=66643125]
-layout_mode = 2
-theme_override_constants/margin_top = 20
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer" unique_id=283834757]
-layout_mode = 2
-
-[node name="Panel2" type="PanelContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer" unique_id=687780241]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Label" type="Label" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer/Panel2" unique_id=686169272 node_paths=PackedStringArray("day_cycle")]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.42745098, 0.5019608, 0.98039216, 1)
-theme_override_fonts/font = ExtResource("25_0rl1p")
-theme_override_font_sizes/font_size = 64
-text = "12:45"
-autowrap_trim_flags = 0
-script = ExtResource("25_4k2k6")
-day_cycle = NodePath("../../../../../../../../../../../DayCycle")
-
-[node name="MarginContainer" type="MarginContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1951562674]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_right = 10
-
-[node name="TextureButton" type="TextureButton" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer" unique_id=503166300]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_default_cursor_shape = 2
-texture_normal = ExtResource("29_b1qrp")
-
-[node name="GridContainer" type="GridContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer" unique_id=1131259569]
-layout_mode = 2
-size_flags_vertical = 3
-columns = 2
-
-[node name="TextureButton" type="TextureButton" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer" unique_id=2056691217]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 6
-texture_normal = ExtResource("24_qsp4k")
-texture_pressed = ExtResource("25_kq58d")
-texture_hover = ExtResource("26_seu75")
-texture_focused = ExtResource("26_seu75")
-
-[node name="TextureRect" type="TextureRect" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton" unique_id=750490804]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -50.5
-offset_top = -51.0
-offset_right = 50.5
-offset_bottom = 51.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("27_jq2sk")
-
-[node name="TextureButton3" type="TextureButton" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer" unique_id=1853927883]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 6
-texture_normal = ExtResource("24_qsp4k")
-texture_pressed = ExtResource("25_kq58d")
-texture_hover = ExtResource("26_seu75")
-texture_focused = ExtResource("26_seu75")
-
-[node name="TextureRect" type="TextureRect" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton3" unique_id=239193537]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -50.5
-offset_top = -51.0
-offset_right = 50.5
-offset_bottom = 51.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("28_4k2k6")
-
-[node name="TextureButton4" type="TextureButton" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer" unique_id=921060812]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 6
-texture_normal = ExtResource("24_qsp4k")
-texture_pressed = ExtResource("25_kq58d")
-texture_hover = ExtResource("26_seu75")
-texture_focused = ExtResource("26_seu75")
-
-[node name="TextureRect" type="TextureRect" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton4" unique_id=1156067538]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -50.5
-offset_top = -51.0
-offset_right = 50.5
-offset_bottom = 51.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("27_htxhm")
-
-[node name="TextureButton2" type="TextureButton" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer" unique_id=865834947]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 6
-texture_normal = ExtResource("24_qsp4k")
-texture_pressed = ExtResource("25_kq58d")
-texture_hover = ExtResource("26_seu75")
-texture_focused = ExtResource("26_seu75")
-
-[node name="TextureRect" type="TextureRect" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton2" unique_id=1765161161]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -50.5
-offset_top = -51.0
-offset_right = 50.5
-offset_bottom = 51.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("28_kq58d")
-
-[node name="MarginContainer2" type="MarginContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect" unique_id=748799051]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 20
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/MarginContainer2" unique_id=341930246]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/MarginContainer2/VBoxContainer" unique_id=416881980]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=1130245333]
-layout_mode = 2
-text = "00:00"
-
-[node name="MarginContainer2" type="MarginContainer" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer" unique_id=1701223709]
-layout_mode = 2
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_bottom = 40
-
-[node name="TextureRect2" type="TextureRect" parent="Phone/PhoneBG/MarginContainer3/VBoxContainer/MarginContainer2" unique_id=1364517962]
-layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("23_0odxb")
-
-[node name="PhoneHandFront" type="Sprite2D" parent="Phone" unique_id=2101713300]
-position = Vector2(1707, 891)
-texture = ExtResource("22_d13ii")
-
-[node name="DayCycle" type="Node2D" parent="." unique_id=1721951777]
-script = ExtResource("39_come4")
-
-[connection signal="pressed" from="Phone/PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer/TextureButton" to="DayCycle" method="toggle_day_night"]
+[node name="Phone" parent="." unique_id=1343148383 instance=ExtResource("21_ryguw")]
