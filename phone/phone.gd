@@ -87,9 +87,12 @@ func go_to_messages() -> void:
 func go_to_home() -> void:
 	change_screen(SCREEN.HOME)
 
+func go_to_feed() -> void:
+	change_screen(SCREEN.FEED)
+	
 func todo_press() -> void:
 	GameManager.toggle_todo()
-
+	
 func update_screens_visibility() -> void:
 	for i in screens:
 		screens[i].visible = i == current_screen
