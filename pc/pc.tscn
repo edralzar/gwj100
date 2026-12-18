@@ -21,7 +21,7 @@ texture = ExtResource("1_on7gh")
 [node name="WaterMinigame" parent="PcSprite2d" unique_id=579236599 instance=ExtResource("2_nbtu8")]
 
 [node name="CloseButton" type="TextureButton" parent="PcSprite2d" unique_id=1943835133]
-offset_left = 491.00003
+offset_left = 491.0
 offset_top = -440.0
 offset_right = 566.0
 offset_bottom = -365.0
@@ -29,7 +29,6 @@ scale = Vector2(0.54, 0.54)
 texture_normal = ExtResource("4_a2e05")
 
 [node name="NetworkMinigame" parent="PcSprite2d" unique_id=1335853908 instance=ExtResource("5_vgeau")]
-position = Vector2(-885, -627)
 
 [node name="AiLoveBar" parent="PcSprite2d" unique_id=2022131220 instance=ExtResource("6_vgeau")]
 custom_minimum_size = Vector2(200, 40)

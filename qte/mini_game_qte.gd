@@ -9,6 +9,7 @@ extends Node2D
 @onready var passwordInput5: Label = $PasswordInputs5/typedCharacter
 @onready var errorLabelStrikes: Label = $errorLabelStrikes
 @onready var successLabel: Label = $SuccessLabel
+@onready var startPanel: Panel = %StartPanel
 
 const qte = preload("res://qte/QTE_scene.tscn")
 
@@ -42,8 +43,8 @@ func _on_timer_timeout() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	keyNode.position = Vector2(
-		rng.randf_range(550, 1450),
-		rng.randf_range(150, 650)
+		rng.randf_range(-450, 545),
+		rng.randf_range(-400, 150)
 	)
 	
 	add_child(keyNode)
@@ -82,3 +83,4 @@ func _check_end_game_condition():
 
 func _on_hack_button_pressed() -> void:
 	timer.start()
+	startPanel.hide()

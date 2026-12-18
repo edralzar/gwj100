@@ -116,20 +116,10 @@ texture = ExtResource("13_w48qg")
 position = Vector2(866, 928)
 texture = ExtResource("14_vivmo")
 
-[node name="Phone" parent="." unique_id=1343148383 node_paths=PackedStringArray("screens") instance=ExtResource("21_ryguw")]
-screens = {
-0: NodePath("PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home"),
-1: NodePath("PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Messages")
-}
+[node name="Phone" parent="." unique_id=1343148383 instance=ExtResource("21_ryguw")]
 
-[node name="Todo" parent="." unique_id=1145005932 node_paths=PackedStringArray("todo_items") instance=ExtResource("23_d13ii")]
+[node name="Todo" parent="." unique_id=1145005932 instance=ExtResource("23_d13ii")]
 position = Vector2(67, 72)
-todo_items = {
-0: NodePath("Node2D"),
-1: NodePath("Node2D2"),
-2: NodePath("Node2D3"),
-3: NodePath("Node2D4")
-}
 
 [node name="Pc" parent="." unique_id=1399878915 node_paths=PackedStringArray("mini_games") instance=ExtResource("22_ryguw")]
 mini_games = {
