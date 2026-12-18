@@ -43,6 +43,7 @@ func on_water_won() -> void:
 func on_network_won() -> void:
 	done.push_back(TODOS.NETWORK)
 	(todo_items[TODOS.NETWORK].get_node("TaskTodo") as Sprite2D).visible = false
+	(todo_items[TODOS.NETWORK].get_node("TaskCheck") as Sprite2D).visible = true
 	GameManager.win()
 
 func on_phone_hidden() -> void:

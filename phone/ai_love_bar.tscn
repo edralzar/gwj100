@@ -29,18 +29,19 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Panel2" type="Panel" parent="Panel" unique_id=167090777]
+[node name="BarPanel" type="Panel" parent="Panel" unique_id=167090777]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
 clip_contents = true
 layout_mode = 2
+size_flags_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_7bxw6")
 
-[node name="Panel" type="Panel" parent="Panel/Panel2" unique_id=2019280268]
+[node name="BackPanel" type="Panel" parent="Panel/BarPanel" unique_id=2019280268]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(419, 68)
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 419.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_jq2sk")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=1624558128]
@@ -59,10 +60,10 @@ theme_override_constants/margin_bottom = -15
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
 text = "AI"
 
 [node name="HeartIcon" type="Sprite2D" parent="Panel/HBoxContainer" unique_id=273081369]
 unique_name_in_owner = true
-position = Vector2(62, 9)
-scale = Vector2(0.5, 0.5)
+position = Vector2(109, 27)
 texture = ExtResource("1_x1v2p")

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://da415sf3nws37" path="res://water/water_minigame.tscn" id="2_nbtu8"]
 [ext_resource type="Texture2D" uid="uid://b7n7ak1m0gbni" path="res://assets/visuals/phone_buttton.png" id="4_a2e05"]
 [ext_resource type="PackedScene" uid="uid://bl87hyy5yunbe" path="res://qte/mini-game-qte.tscn" id="5_vgeau"]
+[ext_resource type="PackedScene" uid="uid://i2y5smrd3px2" path="res://phone/ai_love_bar.tscn" id="6_vgeau"]
 
 [node name="PC" type="Node2D" unique_id=162703143 node_paths=PackedStringArray("mini_games")]
 script = ExtResource("2_a2e05")
@@ -18,7 +19,6 @@ position = Vector2(960, 1620)
 texture = ExtResource("1_on7gh")
 
 [node name="WaterMinigame" parent="PcSprite2d" unique_id=579236599 instance=ExtResource("2_nbtu8")]
-position = Vector2(20, -83)
 
 [node name="CloseButton" type="TextureButton" parent="PcSprite2d" unique_id=1943835133]
 offset_left = 491.00003
@@ -30,5 +30,13 @@ texture_normal = ExtResource("4_a2e05")
 
 [node name="NetworkMinigame" parent="PcSprite2d" unique_id=1335853908 instance=ExtResource("5_vgeau")]
 position = Vector2(-885, -627)
+
+[node name="AiLoveBar" parent="PcSprite2d" unique_id=2022131220 instance=ExtResource("6_vgeau")]
+custom_minimum_size = Vector2(200, 40)
+offset_left = 321.0
+offset_top = -379.0
+offset_right = 521.0
+offset_bottom = -339.0
+is_small = true
 
 [connection signal="pressed" from="PcSprite2d/CloseButton" to="." method="hide_pc"]

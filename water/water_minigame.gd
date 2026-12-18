@@ -17,6 +17,7 @@ func update_sink_colors() -> void:
 	$Label_DC.label_settings.font_color = Color.BLUE if dc_water1 or dc_water2 else Color.GRAY
 	$Label_House1.label_settings.font_color = Color.BLUE if house1_water else Color.GRAY
 	$Label_House2.label_settings.font_color = Color.BLUE if house2_water else Color.GRAY
+	check_win()
 
 func _on_valve_1_pressed() -> void:
 	var had_water: bool = shader.get_shader_parameter("first")
@@ -48,3 +49,7 @@ func _on_valve_4_pressed() -> void:
 	$ValveHandle4.rotation_degrees = 45 if !dc_water2 else 0
 	shader.set_shader_parameter("fourth", dc_water2)
 	update_sink_colors()
+
+func check_win() -> void:
+	if !dc_water1 && !dc_water2 && house1_water && house2_water:
+		GameManager.water_win()
