@@ -5,7 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://c7bimhmo5402t" path="res://assets/box_green_purple.tres" id="3_vla14"]
 [ext_resource type="Texture2D" uid="uid://xcblg4oestmb" path="res://assets/visuals/phone_camera.png" id="4_8sytl"]
 [ext_resource type="Texture2D" uid="uid://dpcuh1haxinio" path="res://assets/visuals/green_9p.png" id="5_wgb0u"]
-[ext_resource type="Texture2D" uid="uid://cdf4cs6hnf8ri" path="res://assets/visuals/white_heart.png" id="6_8t565"]
+[ext_resource type="PackedScene" uid="uid://i2y5smrd3px2" path="res://phone/ai_love_bar.tscn" id="6_wn8o8"]
 [ext_resource type="FontFile" uid="uid://clhiaqigv3pt6" path="res://assets/fonts/KodeMono-Bold.ttf" id="7_t3t8a"]
 [ext_resource type="Script" uid="uid://cg12jy7nwj8ky" path="res://day_night/update_time.gd" id="8_2teyg"]
 [ext_resource type="Texture2D" uid="uid://ctwweqis111wy" path="res://assets/visuals/icon_sun.png" id="9_j8o0q"]
@@ -20,19 +20,15 @@
 [ext_resource type="Texture2D" uid="uid://c3g4ai0j8qf1" path="res://assets/visuals/icon_gear.png" id="16_6gnyr"]
 [ext_resource type="Texture2D" uid="uid://b7n7ak1m0gbni" path="res://assets/visuals/phone_buttton.png" id="17_e230f"]
 [ext_resource type="Texture2D" uid="uid://8vssfnf3eac2" path="res://assets/visuals/phone_hand_front.png" id="18_4goy6"]
+[ext_resource type="StyleBox" uid="uid://dftws50v6nk2" path="res://assets/blue_box.tres" id="19_8sytl"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7bxw6"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jq2sk"]
-bg_color = Color(0.8, 0.25882354, 0.36862746, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[node name="Phone" type="Node2D" unique_id=1343148383]
+[node name="Phone" type="Node2D" unique_id=1343148383 node_paths=PackedStringArray("screens")]
 script = ExtResource("1_vla14")
 hidden_pos = Vector2(0, 866)
+screens = {
+0: NodePath("PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home"),
+1: NodePath("PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Messages")
+}
 
 [node name="PhoneHandBack" type="Sprite2D" parent="." unique_id=453833486]
 position = Vector2(1584, 890)
@@ -97,36 +93,9 @@ theme_override_constants/margin_bottom = 20
 [node name="VBoxContainer" type="VBoxContainer" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home" unique_id=1896294090]
 layout_mode = 2
 
-[node name="Panel" type="PanelContainer" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer" unique_id=1821556021]
+[node name="Panel" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer" unique_id=1891991890 instance=ExtResource("6_wn8o8")]
+custom_minimum_size = Vector2(419, 68)
 layout_mode = 2
-
-[node name="Panel2" type="Panel" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/Panel" unique_id=1613783315]
-custom_minimum_size = Vector2(419, 0)
-clip_contents = true
-layout_mode = 2
-size_flags_horizontal = 0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_7bxw6")
-
-[node name="Panel" type="Panel" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/Panel/Panel2" unique_id=413762675]
-layout_mode = 0
-offset_right = 419.0
-offset_bottom = 68.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_jq2sk")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/Panel" unique_id=1361409677]
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="Label" type="Label" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/Panel/HBoxContainer" unique_id=1542407828]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 64
-text = "AI"
-
-[node name="TextureRect" type="TextureRect" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/Panel/HBoxContainer" unique_id=448935727]
-layout_mode = 2
-texture = ExtResource("6_8t565")
-stretch_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer" unique_id=546845048]
 layout_mode = 2
@@ -278,7 +247,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("16_6gnyr")
 
-[node name="MarginContainer2" type="MarginContainer" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect" unique_id=178421117]
+[node name="Messages" type="MarginContainer" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect" unique_id=178421117]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -291,15 +260,40 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/MarginContainer2" unique_id=1192169639]
+[node name="VBoxContainer" type="VBoxContainer" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Messages" unique_id=1192169639]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/MarginContainer2/VBoxContainer" unique_id=1611617314]
+[node name="HBoxContainer" type="HBoxContainer" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Messages/VBoxContainer" unique_id=1611617314]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=2054483758]
+[node name="Label" type="Label" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Messages/VBoxContainer/HBoxContainer" unique_id=2054483758]
 layout_mode = 2
 text = "00:00"
+
+[node name="TextureRect" type="TextureRect" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Messages/VBoxContainer/HBoxContainer" unique_id=247195036]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("13_de0ji")
+stretch_mode = 3
+
+[node name="Panel" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Messages/VBoxContainer/HBoxContainer" unique_id=209988356 instance=ExtResource("6_wn8o8")]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+is_small = true
+
+[node name="MarginContainer" type="MarginContainer" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Messages/VBoxContainer" unique_id=1199571764]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Messages/VBoxContainer/MarginContainer" unique_id=321839546]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = ExtResource("19_8sytl")
+text = "Great to have you joined our protest group!
+I've added in your todo list your next mission. I'll keep it updated as you finished them."
+fit_content = true
 
 [node name="MarginContainer2" type="MarginContainer" parent="PhoneBG/MarginContainer3/VBoxContainer" unique_id=1243305054]
 layout_mode = 2
@@ -351,9 +345,12 @@ position = Vector2(1281, 863)
 [connection signal="pressed" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/MarginContainer/HBoxContainer/MarginContainer/TextureButton" to="." method="toggle_day"]
 [connection signal="mouse_entered" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton" to="." method="_on_text_button_mouse_entered"]
 [connection signal="mouse_exited" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton" to="." method="go_to_messages"]
 [connection signal="mouse_entered" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton3" to="." method="_on_todo_button_mouse_entered"]
 [connection signal="mouse_exited" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton3" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton3" to="." method="todo_press"]
 [connection signal="mouse_entered" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton4" to="." method="_on_image_button_mouse_entered"]
 [connection signal="mouse_exited" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton4" to="." method="_on_button_mouse_exited"]
 [connection signal="mouse_entered" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton2" to="." method="_on_settings_button_mouse_entered"]
 [connection signal="mouse_exited" from="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home/VBoxContainer/GridContainer/TextureButton2" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="PhoneBG/MarginContainer3/VBoxContainer/MarginContainer2/TextureRect2" to="." method="go_to_home"]

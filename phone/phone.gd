@@ -15,8 +15,10 @@ var is_showing := true
 
 func _ready() -> void:
 	_on_button_mouse_exited()
+	go_to_messages()
 
 func toggle_phone() -> void:
+	GameManager.phone_hide()
 	is_showing = !is_showing
 	if last_tween != null && last_tween.is_running():
 		last_tween.kill()
@@ -27,49 +29,27 @@ func toggle_phone() -> void:
 func toggle_day() -> void:
 	DayCycle.toggle_day_night()
 
+func move_hand(pos: Vector2, desired_rotation: float, speed: float = hand_tween_speed) -> void:
+	if hand_tween != null && hand_tween.is_running():
+		hand_tween.kill()
+	hand_tween = create_tween()
+	hand_tween.tween_property($PhoneHandFront, "position", pos, hand_tween_speed)
+	hand_tween.parallel().tween_property($PhoneHandFront, "rotation_degrees", desired_rotation, speed)
 
 func _on_text_button_mouse_entered() -> void:
-	if hand_tween != null && hand_tween.is_running():
-		hand_tween.kill()
-	hand_tween = create_tween()
-	hand_tween.tween_property($PhoneHandFront, "position", $TextPos.position, hand_tween_speed)
-	hand_tween.parallel().tween_property($PhoneHandFront, "rotation_degrees", 0.0, hand_tween_speed)
-
+	move_hand($TextPos.position, 0.0)
 
 func _on_todo_button_mouse_entered() -> void:
-	#TODO tween this
-	if hand_tween != null && hand_tween.is_running():
-		hand_tween.kill()
-	hand_tween = create_tween()
-	hand_tween.tween_property($PhoneHandFront, "position", $TodoPos.position, hand_tween_speed)
-	hand_tween.parallel().tween_property($PhoneHandFront, "rotation_degrees", todo_rotation, hand_tween_speed)
-
+	move_hand($TodoPos.position, todo_rotation)
 
 func _on_image_button_mouse_entered() -> void:
-	#TODO tween this
-	if hand_tween != null && hand_tween.is_running():
-		hand_tween.kill()
-	hand_tween = create_tween()
-	hand_tween.tween_property($PhoneHandFront, "position", $ImagePos.position, hand_tween_speed)
-	hand_tween.parallel().tween_property($PhoneHandFront, "rotation_degrees", image_rotation, hand_tween_speed)
-
+	move_hand($ImagePos.position, image_rotation)
 
 func _on_settings_button_mouse_entered() -> void:
-	#TODO tween this
-	if hand_tween != null && hand_tween.is_running():
-		hand_tween.kill()
-	hand_tween = create_tween()
-	hand_tween.tween_property($PhoneHandFront, "position", $SettingsPos.position, hand_tween_speed)
-	hand_tween.parallel().tween_property($PhoneHandFront, "rotation_degrees", settings_rotation, hand_tween_speed)
-
+	move_hand($SettingsPos.position, settings_rotation)
 
 func _on_button_mouse_exited() -> void:
-	if hand_tween != null && hand_tween.is_running():
-		hand_tween.kill()
-	hand_tween = create_tween()
-	hand_tween.tween_property($PhoneHandFront, "position", $RestPos.position, 0.5 + hand_tween_speed)
-	hand_tween.parallel().tween_property($PhoneHandFront, "rotation_degrees", rest_rotation, 0.5 + hand_tween_speed)
-
+	move_hand($RestPos.position, rest_rotation, 0.5 + hand_tween_speed)
 
 func _on_day_night_button_mouse_entered() -> void:
 	if left_hand_tween != null && hand_tween.is_running():
@@ -86,3 +66,30 @@ func _on_left_hand_rest() -> void:
 	left_hand_tween = create_tween()
 	left_hand_tween.tween_property($LeftHand, "position", $LeftRestPos.position, 0.5 + hand_tween_speed)
 	left_hand_tween.parallel().tween_property($LeftHand, "visible", false, 0.6)
+
+enum SCREEN {
+	HOME,
+	MESSAGES,
+	TODO,
+	FEED,
+	SETTINGS
+}
+var current_screen := SCREEN.HOME
+@export var screens: Dictionary[SCREEN, Control]
+
+func change_screen(screen: SCREEN) -> void:
+	current_screen = screen
+	update_screens_visibility()
+
+func go_to_messages() -> void:
+	change_screen(SCREEN.MESSAGES)
+
+func go_to_home() -> void:
+	change_screen(SCREEN.HOME)
+
+func todo_press() -> void:
+	GameManager.toggle_todo()
+
+func update_screens_visibility() -> void:
+	for i in screens:
+		screens[i].visible = i == current_screen

@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://i2y5smrd3px2"]
+
+[ext_resource type="Script" uid="uid://bwbmpr2lvddwq" path="res://phone/ai_love_bar.gd" id="1_u7fb4"]
+[ext_resource type="Texture2D" uid="uid://cdf4cs6hnf8ri" path="res://assets/visuals/white_heart.png" id="1_x1v2p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7bxw6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jq2sk"]
+bg_color = Color(0.8, 0.25882354, 0.36862746, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="AiLoveBar" type="Control" unique_id=2022131220]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 419.0
+offset_bottom = 68.0
+script = ExtResource("1_u7fb4")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1891991890]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Panel2" type="Panel" parent="Panel" unique_id=167090777]
+clip_contents = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7bxw6")
+
+[node name="Panel" type="Panel" parent="Panel/Panel2" unique_id=2019280268]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jq2sk")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=1624558128]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/HBoxContainer" unique_id=513889722]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = -14
+theme_override_constants/margin_right = 29
+theme_override_constants/margin_bottom = -15
+
+[node name="Label" type="Label" parent="Panel/HBoxContainer/MarginContainer" unique_id=1853453670]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "AI"
+
+[node name="HeartIcon" type="Sprite2D" parent="Panel/HBoxContainer" unique_id=273081369]
+unique_name_in_owner = true
+position = Vector2(62, 9)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_x1v2p")

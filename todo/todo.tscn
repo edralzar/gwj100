@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://c3l38w7lqwn2"]
+
+[ext_resource type="StyleBox" uid="uid://c7bimhmo5402t" path="res://assets/box_green_purple.tres" id="1_88bfa"]
+[ext_resource type="Script" uid="uid://cf1t6ecjjte3w" path="res://todo/todo.gd" id="1_ow751"]
+[ext_resource type="Texture2D" uid="uid://bkgdr51c8txwk" path="res://assets/visuals/task_clip.png" id="2_ptjxt"]
+[ext_resource type="Texture2D" uid="uid://cf3kgtawpw6vx" path="res://assets/visuals/task_todo.png" id="3_ow751"]
+[ext_resource type="Texture2D" uid="uid://yxh37jfjvohk" path="res://assets/visuals/task_check.png" id="4_jwstm"]
+
+[node name="Todo" type="Node2D" unique_id=1145005932 node_paths=PackedStringArray("todo_items")]
+script = ExtResource("1_ow751")
+todo_items = {
+0: NodePath("Node2D"),
+1: NodePath("Node2D2"),
+2: NodePath("Node2D3"),
+3: NodePath("Node2D4")
+}
+
+[node name="Panel" type="Panel" parent="." unique_id=1391992733]
+offset_right = 551.0
+offset_bottom = 662.0
+theme_override_styles/panel = ExtResource("1_88bfa")
+
+[node name="TaskClip" type="Sprite2D" parent="." unique_id=305573617]
+position = Vector2(254, -1)
+texture = ExtResource("2_ptjxt")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1576106114]
+
+[node name="TaskTodo" type="Sprite2D" parent="Node2D" unique_id=595090405]
+position = Vector2(86.5, 131)
+texture = ExtResource("3_ow751")
+
+[node name="TaskCheck" type="Sprite2D" parent="Node2D" unique_id=11513590]
+position = Vector2(89, 132)
+texture = ExtResource("4_jwstm")
+
+[node name="Label" type="Label" parent="Node2D" unique_id=1298327353]
+offset_left = 174.0
+offset_top = 92.0
+offset_right = 490.0
+offset_bottom = 199.0
+theme_override_colors/font_color = Color(0.3529412, 0.6509804, 0.45882353, 1)
+theme_override_constants/line_spacing = -15
+theme_override_font_sizes/font_size = 40
+text = "Advance to 
+night time"
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=253024941]
+position = Vector2(3, 131)
+
+[node name="TaskTodo" type="Sprite2D" parent="Node2D2" unique_id=955868329]
+position = Vector2(86.5, 131)
+texture = ExtResource("3_ow751")
+
+[node name="TaskCheck" type="Sprite2D" parent="Node2D2" unique_id=1025323014]
+position = Vector2(89, 132)
+texture = ExtResource("4_jwstm")
+
+[node name="Label" type="Label" parent="Node2D2" unique_id=608888338]
+offset_left = 171.0
+offset_top = 87.0
+offset_right = 487.0
+offset_bottom = 194.0
+theme_override_colors/font_color = Color(0.3529412, 0.6509804, 0.45882353, 1)
+theme_override_constants/line_spacing = -15
+theme_override_font_sizes/font_size = 40
+text = "Put phone
+away"
+
+[node name="Node2D3" type="Node2D" parent="." unique_id=733616626]
+position = Vector2(5, 258)
+
+[node name="TaskTodo" type="Sprite2D" parent="Node2D3" unique_id=530401815]
+position = Vector2(86.5, 131)
+texture = ExtResource("3_ow751")
+
+[node name="TaskCheck" type="Sprite2D" parent="Node2D3" unique_id=418973767]
+position = Vector2(89, 132)
+texture = ExtResource("4_jwstm")
+
+[node name="Label" type="Label" parent="Node2D3" unique_id=249892378]
+offset_left = 174.0
+offset_top = 87.0
+offset_right = 490.0
+offset_bottom = 194.0
+theme_override_colors/font_color = Color(0.3529412, 0.6509804, 0.45882353, 1)
+theme_override_constants/line_spacing = -15
+theme_override_font_sizes/font_size = 40
+text = "Sabotage 
+water system"
+
+[node name="Node2D4" type="Node2D" parent="." unique_id=1003812120]
+position = Vector2(8, 397)
+
+[node name="TaskTodo" type="Sprite2D" parent="Node2D4" unique_id=1934477094]
+position = Vector2(86.5, 131)
+texture = ExtResource("3_ow751")
+
+[node name="TaskCheck" type="Sprite2D" parent="Node2D4" unique_id=1574292732]
+position = Vector2(89, 132)
+texture = ExtResource("4_jwstm")
+
+[node name="Label" type="Label" parent="Node2D4" unique_id=2130994134]
+offset_left = 174.0
+offset_top = 77.0
+offset_right = 490.0
+offset_bottom = 193.0
+theme_override_colors/font_color = Color(0.3529412, 0.6509804, 0.45882353, 1)
+theme_override_constants/line_spacing = -15
+theme_override_font_sizes/font_size = 40
+text = "Hack
+datacenter 
+network"

@@ -1,22 +1,16 @@
 extends Node2D
 
-var shader : ShaderMaterial = null;
+var shader: ShaderMaterial = null;
 var dc_water1 := true
 var dc_water2 := true
 var house1_water := true
 var house2_water := true
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var m = $Pipes.material
 	if m is ShaderMaterial:
 		shader = m
 	update_sink_colors()
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 func update_sink_colors() -> void:
 	print("dc1 : ", dc_water1, ", dc2 : ", dc_water2, ", house1 : ", house1_water, ", house2 : ", house2_water)

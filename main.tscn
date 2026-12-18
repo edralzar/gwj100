@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://dcpptrogbe7pl" path="res://assets/visuals/moon.png" id="17_074og"]
 [ext_resource type="PackedScene" uid="uid://dekkepjyh2ois" path="res://phone/phone.tscn" id="21_ryguw"]
 [ext_resource type="PackedScene" uid="uid://co6x1ur4te6kw" path="res://pc/pc.tscn" id="22_ryguw"]
+[ext_resource type="PackedScene" uid="uid://c3l38w7lqwn2" path="res://todo/todo.tscn" id="23_d13ii"]
 
 [node name="Main" type="Node2D" unique_id=883219886]
 
@@ -71,6 +72,7 @@ position = Vector2(960, 540)
 texture = ExtResource("3_1bvp3")
 
 [node name="EnergyButton" type="TextureButton" parent="." unique_id=1391538874]
+visible = false
 offset_left = 232.0
 offset_top = 594.0
 offset_right = 326.0
@@ -114,9 +116,26 @@ texture = ExtResource("13_w48qg")
 position = Vector2(866, 928)
 texture = ExtResource("14_vivmo")
 
-[node name="Phone" parent="." unique_id=1343148383 instance=ExtResource("21_ryguw")]
+[node name="Phone" parent="." unique_id=1343148383 node_paths=PackedStringArray("screens") instance=ExtResource("21_ryguw")]
+screens = {
+0: NodePath("PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Home"),
+1: NodePath("PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Messages")
+}
 
-[node name="Pc" parent="." unique_id=1399878915 instance=ExtResource("22_ryguw")]
+[node name="Todo" parent="." unique_id=1145005932 node_paths=PackedStringArray("todo_items") instance=ExtResource("23_d13ii")]
+position = Vector2(67, 72)
+todo_items = {
+0: NodePath("Node2D"),
+1: NodePath("Node2D2"),
+2: NodePath("Node2D3"),
+3: NodePath("Node2D4")
+}
+
+[node name="Pc" parent="." unique_id=1399878915 node_paths=PackedStringArray("mini_games") instance=ExtResource("22_ryguw")]
+mini_games = {
+1: NodePath("PcSprite2d/WaterMinigame"),
+3: NodePath("PcSprite2d/NetworkMinigame")
+}
 
 [connection signal="pressed" from="WaterButton" to="Pc" method="water_selected"]
 [connection signal="pressed" from="NetworkButton" to="Pc" method="network_selected"]
