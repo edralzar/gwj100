@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://c3g4ai0j8qf1" path="res://assets/visuals/icon_gear.png" id="16_6gnyr"]
 [ext_resource type="Texture2D" uid="uid://b7n7ak1m0gbni" path="res://assets/visuals/phone_buttton.png" id="17_e230f"]
 [ext_resource type="Texture2D" uid="uid://8vssfnf3eac2" path="res://assets/visuals/phone_hand_front.png" id="18_4goy6"]
+[ext_resource type="Script" uid="uid://curg1l7frpp8w" path="res://phone/label.gd" id="19_2teyg"]
 [ext_resource type="StyleBox" uid="uid://dftws50v6nk2" path="res://assets/blue_box.tres" id="19_8sytl"]
 [ext_resource type="Script" uid="uid://qtffqjrhs6ak" path="res://phone/feed.gd" id="20_8t565"]
 [ext_resource type="Texture2D" uid="uid://p1iyjo3lxwvo" path="res://assets/visuals/feed_block.png" id="21_t3t8a"]
@@ -274,6 +275,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Messages/VBoxContainer/HBoxContainer" unique_id=2054483758]
 layout_mode = 2
 text = "00:00"
+script = ExtResource("19_2teyg")
 
 [node name="TextureRect" type="TextureRect" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Messages/VBoxContainer/HBoxContainer" unique_id=247195036]
 layout_mode = 2
@@ -322,6 +324,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Feed/VBoxContainer/HBoxContainer" unique_id=1966240539]
 layout_mode = 2
 text = "00:00"
+script = ExtResource("19_2teyg")
 
 [node name="TextureRect" type="TextureRect" parent="PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Feed/VBoxContainer/HBoxContainer" unique_id=15894479]
 layout_mode = 2
