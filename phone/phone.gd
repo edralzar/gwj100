@@ -12,10 +12,28 @@ var hand_tween_speed := 0.3
 
 var last_tween: Tween
 var is_showing := true
+@onready var messageText : RichTextLabel = $PhoneBG/MarginContainer3/VBoxContainer/NinePatchRect/Messages/VBoxContainer/MarginContainer/RichTextLabel
+@onready var homeButton : TextureButton = $PhoneBG/MarginContainer3/VBoxContainer/MarginContainer2/TextureRect2
 
 func _ready() -> void:
 	_on_button_mouse_exited()
 	go_to_messages()
+	GameManager.game_finished.connect(on_game_finished)
+	GameManager.phone_visible.connect(on_phone_visible)
+
+func on_game_finished(game_won):
+	if game_won:
+		messageText.text = "Congratulations, you fended off the progress of AI love and made one datacenter inactive."
+	else:
+		messageText.text = "You did not manage to stop the AI love spread, this datacenter can no longer be put out of comission at the moment, try again."
+	homeButton.hide()
+	change_screen(SCREEN.MESSAGES)
+
+func on_phone_visible() -> void:
+	
+	if is_showing:
+		return
+	toggle_phone()
 
 func toggle_phone() -> void:
 	GameManager.phone_hide()

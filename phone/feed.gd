@@ -34,14 +34,14 @@ func _on_block_post_button_pressed() -> void:
 		# good, the user blocked a pro AI post
 		GameManager.change_bar(-50)
 	else:
-		GameManager.change_bar(100)
+		GameManager.change_bar(50)
 	common_button_clicked()
 
 
 func _on_like_post_button_pressed() -> void:
 	if (social_media_posts.get(social_media_posts.keys()[current_index],true)):
 		#bad, user liked a pro AI post
-		GameManager.change_bar(100)
+		GameManager.change_bar(50)
 	else:
 		GameManager.change_bar(-50)
 	common_button_clicked()

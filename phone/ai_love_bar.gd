@@ -14,6 +14,8 @@ func _ready() -> void:
 	barPanel.custom_minimum_size = self.custom_minimum_size
 	backPanel.custom_minimum_size = self.custom_minimum_size
 	backPanel.size = self.custom_minimum_size
+	GameManager.phone_visible.connect(on_ai_love_bar_changed)
+	on_ai_love_bar_changed()
 
 func on_ai_love_bar_changed() -> void:
 	barPanel.custom_minimum_size.x = self.custom_minimum_size.x * GameManager.get_bar_percentage()

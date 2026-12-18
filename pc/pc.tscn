@@ -7,12 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://bl87hyy5yunbe" path="res://qte/mini-game-qte.tscn" id="5_vgeau"]
 [ext_resource type="PackedScene" uid="uid://i2y5smrd3px2" path="res://phone/ai_love_bar.tscn" id="6_vgeau"]
 
-[node name="PC" type="Node2D" unique_id=162703143 node_paths=PackedStringArray("mini_games")]
+[node name="PC" type="Node2D" unique_id=162703143]
 script = ExtResource("2_a2e05")
-mini_games = {
-1: NodePath("PcSprite2d/WaterMinigame"),
-3: NodePath("PcSprite2d/NetworkMinigame")
-}
 
 [node name="PcSprite2d" type="Sprite2D" parent="." unique_id=1399878915]
 position = Vector2(960, 1620)

@@ -10,7 +10,14 @@ enum MINI_GAMES {
 	NETWORK
 }
 
+func _ready() -> void:
+	$PcSprite2d/NetworkMinigame.mini_game_over.connect(on_minigame_over)
+	$PcSprite2d/WaterMinigame.mini_game_over.connect(on_minigame_over)
+
 var current_mini_game: MINI_GAMES = MINI_GAMES.NONE
+
+func on_minigame_over() -> void:
+	hide_pc()
 
 func hide_pc() -> void:
 	create_tween().tween_property(pc, "position", Vector2(960, 1620.0), 1.0)

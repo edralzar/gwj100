@@ -1,5 +1,7 @@
 extends Node2D
 
+signal mini_game_over
+
 var shader: ShaderMaterial = null;
 var dc_water1 := true
 var dc_water2 := true
@@ -53,3 +55,4 @@ func _on_valve_4_pressed() -> void:
 func check_win() -> void:
 	if !dc_water1 && !dc_water2 && house1_water && house2_water:
 		GameManager.water_win()
+		mini_game_over.emit()

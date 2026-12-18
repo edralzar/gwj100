@@ -1,5 +1,7 @@
 extends Node2D
 
+signal mini_game_over
+
 @onready var timer: Timer = $Timer
 @onready var passwordLabel: Label = $PasswordLabel
 @onready var passwordInput: Label = $PasswordInputs/typedCharacter
@@ -79,6 +81,7 @@ func _check_end_game_condition():
 		if (count >= howManyToWin):
 			successLabel.set_visible(true)
 			GameManager.network_win()
+			mini_game_over.emit()
 		
 
 func _on_hack_button_pressed() -> void:
