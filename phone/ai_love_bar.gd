@@ -1,4 +1,3 @@
-@tool
 extends Control
 
 @export var is_small := false
@@ -14,6 +13,7 @@ func _ready() -> void:
 	GameManager.ai_love_bar_changed.connect(on_ai_love_bar_changed)
 	barPanel.custom_minimum_size = self.custom_minimum_size
 	backPanel.custom_minimum_size = self.custom_minimum_size
+	backPanel.size = self.custom_minimum_size
 
 func on_ai_love_bar_changed() -> void:
 	barPanel.custom_minimum_size.x = self.custom_minimum_size.x * GameManager.get_bar_percentage()

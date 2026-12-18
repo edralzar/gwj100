@@ -27,7 +27,7 @@ func win() -> void:
 	pass
 
 func change_bar(quantity: int) -> void:
-	ai_love_bar = clampi(ai_love_bar - quantity, 0, max_ai_love_bar)
+	ai_love_bar = clampi(ai_love_bar + quantity, 0, max_ai_love_bar)
 	ai_love_bar_changed.emit()
 
 func get_bar_percentage() -> float:
