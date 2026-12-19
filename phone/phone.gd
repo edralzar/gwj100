@@ -25,7 +25,7 @@ func on_game_finished(game_won):
 	if game_won:
 		messageText.text = "Congratulations, you fended off the progress of AI love and made one datacenter inactive."
 	else:
-		messageText.text = "You did not manage to stop the AI love spread, this datacenter can no longer be put out of comission at the moment, try again."
+		messageText.text = "You did not manage to stop the AI love spread, this datacenter can no longer be put out of commission at the moment, try again."
 	homeButton.hide()
 	change_screen(SCREEN.MESSAGES)
 
